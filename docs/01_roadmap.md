@@ -118,7 +118,7 @@
 
 ## 推荐参考资料（少而精）
 
-1. **官方圣经**：[CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/) & [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/)（随查随用，不要从头背到尾）
+1. **官方圣经**：[CUDA Programming Guide (最新)](https://docs.nvidia.com/cuda/cuda-programming-guide/index.html) / [CUDA 12.6 Programming Guide](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html) & [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html)（随查随用，不要从头背到尾）
 2. **矩阵乘优化必读**：Simon Boehm 的经典长文 *How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance*（阶段 2/5 必看）
 3. **刷题巩固**：[LeetGPU](https://leetgpu.com/)（类似 LeetCode，专门练 CUDA Kernel）
 4. **源码参考**：[NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) & [facebookresearch/faiss](https://github.com/facebookresearch/faiss)（阶段 5 进阶参考）
