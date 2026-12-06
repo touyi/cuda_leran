@@ -1,0 +1,33 @@
+# Build outputs
+build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# CUDA / Nsight profiling artifacts
+*.nsys-rep
+*.qdrep
+*.sqlite
+*.ncu-rep
+*.ptx
+*.cubin
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
