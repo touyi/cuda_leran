@@ -14,3 +14,5 @@
 - [ ] Python 中成功 `import mini_faiss` 并调用 GPU 完成百万向量检索
 - [ ] FP16 版本 Recall@10 ≥ 99.5%，记录与 FP32/手写 GEMM 的性能差距
 - [ ] 补全 `benchmarks/README.md` 最终成绩单
+## 硬件参数验证实验
+- [ ] **实验（`Compute Capability 8.6` Tensor Core）**：在同一规模矩阵乘下，对比 FP32 CUDA Core 与 FP16 Tensor Core 的实际 TFLOPS，验证 `sm_86` 半精度算力翻倍特性。

@@ -13,3 +13,7 @@
 - [ ] `nvcc --version`、`nsys --version`、`ncu --version` 均正常
 - [ ] `device_query` 正确识别 RTX 3060 Ti (SM = 38, Compute Capability = 8.6)
 - [ ] `vector_add` 精度误差 `< 1e-6`，分别输出纯 Kernel 耗时与含拷贝端到端耗时
+## 硬件参数验证实验（动手加深理解）
+- [ ] **实验 A（`Max Threads / Block = 1024`）**：把 `vector_add` 的 `BLOCK_SIZE` 故意改成 `2048`，确认 `CUDA_CHECK_LAST_ERROR()` 能抓到启动失败错误。
+- [ ] **实验 B（`Warp Size = 32` & `Max Threads / SM = 1536`）**：对比 `BLOCK_SIZE = 32, 33, 128, 256, 512, 1024` 的纯 Kernel 耗时与有效带宽（对标 `448.1 GB/s`）。
+- [ ] **实验 C（`SM Count = 38` 波次调度）**：用固定 `gridDim = 1, 19, 38, 39, 380`（配合循环）测速，观察 `38 → 39` 的尾部效应（Tail Effect）。

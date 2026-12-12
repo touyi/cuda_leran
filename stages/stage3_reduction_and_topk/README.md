@@ -13,3 +13,5 @@
 - [ ] D2H 传输量从 MB 级降至 KB 级，端到端耗时显著下降
 - [ ] GPU Top-K 结果与 CPU Baseline 的 Recall@10 = 100%
 - [ ] 更新 `benchmarks/README.md`
+## 硬件参数验证实验
+- [ ] **实验（`Warp Size = 32` 寄存器通信）**：对比纯 Shared Memory 树形归约与 `__shfl_down_sync` Warp 级归约的纯 Kernel 耗时，体会绕过 Shared Memory 与 `__syncthreads()` 的收益。

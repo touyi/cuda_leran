@@ -13,3 +13,5 @@
 - [ ] `nsys` 时间线清晰展示 H2D、Kernel、D2H 跨流重叠
 - [ ] 产出至少 1 份基于 `ncu` 硬件指标的瓶颈诊断记录
 - [ ] 更新 `benchmarks/README.md`
+## 硬件参数验证实验
+- [ ] **实验（`Max Threads / SM = 1536` & `Regs / Block = 65536`）**：编译时加 `-Xptxas -v` 查看每线程寄存器占用；通过增大局部数组或设置 `-maxrregcount=32` 触发 Register Spilling，并用 `ncu` 对比 Occupancy 与 Local Memory 流量变化。

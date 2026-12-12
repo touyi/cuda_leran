@@ -116,6 +116,24 @@
 
 ---
 
+## 硬件参数验证实验对照表（结合 RTX 3060 Ti `device_query`）
+
+每个阶段除了推进 Mini-FAISS，还会穿插 1~2 个 10~30 行即可跑通的**硬件参数微实验**，把抽象参数变成肉眼可见的耗时曲线或报错：
+
+| 硬件参数（RTX 3060 Ti 实测值） | 对应阶段 | 动手验证实验 | 预期观察现象 |
+| :--- | :---: | :--- | :--- |
+| `Max Threads / Block = 1024` | Stage 0 | 故意将 `BLOCK_SIZE` 设为 `2048` | `CUDA_CHECK_LAST_ERROR()` 捕获 `invalid configuration argument` |
+| `SM Count = 38` | Stage 0 | 用 Grid-Stride Loop 固定 `gridDim` 为 `1, 19, 38, 39, 380` 测速 | `38 → 39` 出现 **Wave Quantization（尾部效应）**，多 1 个 Block 耗时近似翻倍 |
+| `Peak Memory BW = 448.1 GB/s` | Stage 0 | 计算 `vector_add` 有效带宽并对比 `BLOCK_SIZE = 32..1024` 及非 32 倍数（如 `33`） | 有效带宽逼近 `400+ GB/s`（85%+）；`1024` 因 `1536` 整除问题占用率受限 |
+| `Global Memory = 8.00 GB` | Stage 1 | 对比“每次查询拷贝 488MB 底库” vs “底库常驻显存仅拷 Query” | 端到端延迟差出 1~2 个数量级，直观感受 PCIe 瓶颈 |
+| `Warp Size = 32` | Stage 2 | 对比行优先跨步读 vs 列优先合并读；对比 Warp 内 `if (tid % 2 == 0)` 分支发散 | 合并访存带宽暴涨数倍；Warp 分支发散导致耗时近似翻倍 |
+| `L2 Cache = 3.00 MB` | Stage 2 | 对 `1 MB`（< L2）与 `16 MB`（> L2）数组循环读写测有效带宽 | `1 MB` 命中 L2 带宽可突破 `1000+ GB/s`，`16 MB` 跌回 `~400 GB/s` 显存悬崖 |
+| `Shared Mem / Block (48KB) & SM (100KB)` | Stage 2 | 调整 Tiled GEMM 块大小 / 动态共享内存占用，对比 Bank Conflict 加不加 `+1` Padding | 超 50 KB 限制每 SM 仅能驻留 1 个 Block；消除 Bank Conflict 显著提速 |
+| `Max Threads / SM (1536)` & `Regs (65536)` | Stage 4 | 用 `--ptxas-options=-v` 看寄存器用量，配合 `--maxrregcount` 触发 Register Spilling 并用 `ncu` 剖析 | 亲眼看到 Theoretical/Achieved Occupancy 变化与 Local Memory Spill 开销 |
+| `Compute Capability = 8.6 (sm_86)` | Stage 5 | 对比 cuBLAS FP32 (CUDA Core) vs FP16 (Tensor Core) 矩阵乘 | 实际 TFLOPS 突破 FP32 理论上限，验证 Tensor Core 威力 |
+
+---
+
 ## 推荐参考资料（少而精）
 
 1. **官方圣经**：[CUDA Programming Guide (最新)](https://docs.nvidia.com/cuda/cuda-programming-guide/index.html) / [CUDA 12.6 Programming Guide](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html) & [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html)（随查随用，不要从头背到尾）

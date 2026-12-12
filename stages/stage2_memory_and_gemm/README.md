@@ -12,3 +12,7 @@
 - [ ] V2 有效显存带宽明显超越 V1，向 RTX 3060 Ti 理论峰值 448 GB/s 靠拢
 - [ ] V3 相比朴素矩阵乘实现数倍以上加速，且与 CPU/NumPy 矩阵乘误差 `< 1e-4`
 - [ ] 更新 `benchmarks/README.md`
+## 硬件参数验证实验
+- [ ] **实验 A（`L2 Cache = 3.00 MB` 带宽悬崖）**：循环读写 `1 MB`（< 3 MB L2）与 `16 MB`（> 3 MB L2）数组，观察有效带宽从 L2 命中跌落到 Global Memory (`~400 GB/s`) 的突变。
+- [ ] **实验 B（`Warp Size = 32` 分支发散）**：写微实验对比 `if (threadIdx.x % 2 == 0)`（Warp 内发散）与 `if ((threadIdx.x / 32) % 2 == 0)`（按 Warp 分支、无发散）的耗时差异。
+- [ ] **实验 C（`Shared Mem = 48 KB/Block, 100 KB/SM` & Bank Conflict）**：对比 Shared Memory 矩阵转置/分块加不加 `[TILE][TILE + 1]` Padding 的耗时，以及单 Block 申请不同 Shared Memory 大小对并发度的影响。
