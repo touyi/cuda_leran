@@ -24,6 +24,8 @@ __pycache__/
 venv/
 *.egg-info/
 dist/
+tmp/
+Memory/
 
 # IDE & OS
 .vscode/
@@ -31,3 +33,4 @@ dist/
 .DS_Store
 *.swp
 *.swo
+.clangd

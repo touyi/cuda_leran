@@ -52,7 +52,7 @@ cuda_learn/
 
 ## 4. 学习进度 Checklist
 
-- [ ] **阶段 0**：完成 WSL2 下 `g++`、`cmake`、`cuda-toolkit-12-6` 安装，跑通 `device_query` 与 `vector_add`
+- [x] **阶段 0**：完成 WSL2 下 `g++`、`cmake`、`cuda-toolkit-12-6`（conda `cuda`）安装，跑通 `device_query`、`vector_add` 与 3 项硬件参数实验
 - [ ] **阶段 1**：完成 Mini-FAISS **V0 (CPU Baseline)** 与 **V1 (CUDA 朴素版)**，通过精度校验
 - [ ] **阶段 2**：完成 **V2 (AoS → SoA 合并访存)** 与 **V3 (Shared Memory Tiled GEMM)**，观察带宽与算力跃升
 - [ ] **阶段 3**：完成 **V4 (Warp Shuffle + 片上 Top-K)**，消除大数组 D2H 拷贝瓶颈
