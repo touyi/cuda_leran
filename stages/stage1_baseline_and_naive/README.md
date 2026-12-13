@@ -11,7 +11,7 @@
 3. `v1_cuda_naive.cu`：1 线程算 1 条底库向量内积，分数拷回 Host 排序。
 
 ## 验收标准
-- [ ] V1 与 V0 的相似度最大误差 `< 1e-4`，Recall@10 = 100%
-- [ ] 将 V0 与 V1 的耗时与加速比填入 `benchmarks/README.md`
+- [x] V1 与 V0 的相似度最大误差 `< 1e-4`，Recall@10 = 100%
+- [x] 将 V0 与 V1 的耗时与加速比填入 `benchmarks/README.md`
 ## 硬件参数验证实验
-- [ ] **实验（`Global Memory = 8 GB` vs PCIe 瓶颈）**：实测对比“每次查询 H2D 拷贝 488 MB 底库”与“底库常驻显存、单次仅拷 512 B Query”的端到端耗时差距。
+- [x] **实验（`Global Memory = 8 GB` vs PCIe 瓶颈）**：实测对比“每次查询 H2D 拷贝 488 MB 底库”与“底库常驻显存、单次仅拷 512 B Query”的端到端耗时差距。

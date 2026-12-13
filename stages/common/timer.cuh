@@ -3,7 +3,9 @@
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#ifdef __CUDACC__
 #include <cuda_runtime.h>
+#endif
 #include <string>
 #include <unordered_map>
 
@@ -37,6 +39,7 @@ private:
     std::unordered_map<std::string, Clock::time_point> starts_;
 };
 
+#ifdef __CUDACC__
 // 轻量级 GPU 毫秒计时器（基于 cudaEvent_t，RAII 自动释放事件，支持即时模式与无阻塞分段模式）
 class GpuTimer {
 public:
@@ -123,3 +126,4 @@ private:
 
     std::unordered_map<std::string, EventPair> events_;
 };
+#endif // __CUDACC__

@@ -34,3 +34,7 @@ Memory/
 *.swp
 *.swo
 .clangd
+
+# Generated benchmark datasets
+data/
+*.bin
