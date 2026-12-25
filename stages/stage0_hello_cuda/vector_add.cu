@@ -19,6 +19,7 @@ __global__ void vector_add_kernel(const float* a, const float* b, float* c, int 
     c[i] = a[i] + b[i];
 }
 
+
 int main(int argc, char** argv) {
     int N = 100'000'000;
     int block_size = 256;

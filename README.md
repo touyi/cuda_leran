@@ -54,7 +54,7 @@ cuda_learn/
 
 - [x] **阶段 0**：完成 WSL2 下 `g++`、`cmake`、`cuda-toolkit-12-6`（conda `cuda`）安装，跑通 `device_query`、`vector_add` 与 3 项硬件参数实验
 - [x] **阶段 1**：完成 Mini-FAISS **V0 (CPU Baseline)** 与 **V1 (CUDA 朴素版)**，通过精度校验并完成常驻显存/L1 甜点实测
-- [ ] **阶段 2**：完成 **V2 (AoS → SoA 合并访存)** 与 **V3 (Shared Memory Tiled GEMM)**，观察带宽与算力跃升
+- [x] **阶段 2**：完成 **V2 (SoA 合并访存 `373.5 GB/s`)**、**V3 (Tiled GEMM `1.25 TFLOPS`)** 及 L2 / Warp Div / Bank Conflict 3 项硬件微实验
 - [ ] **阶段 3**：完成 **V4 (Warp Shuffle + 片上 Top-K)**，消除大数组 D2H 拷贝瓶颈
 - [ ] **阶段 4**：完成 **V5 (Pinned Memory + Multi-Stream 流水线)**，用 `nsys`/`ncu` 输出分析报告
 - [ ] **阶段 5**：完成 **V6 (cuBLAS 对比 + FP16 Tensor Core + pybind11 封装)**，完成端到端服务压测

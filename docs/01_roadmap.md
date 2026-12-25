@@ -106,12 +106,14 @@
 
 - **核心知识点**：
   - **cuBLAS**（`cublasSgemm` / `cublasGemmEx`）：对比自己手写的 Tiled GEMM 与官方极限性能的差距
+  - **工业级手写 GEMM 三板斧（`V3.5` 专项）**：**2D 寄存器分块（Register Tiling / Thread Coarsening，1 线程算 `4×4`/`8×8` 输出格子）**、**`float4` 向量化搬砖**与 **Double Buffering（双缓冲预取 / `cp.async`）**，结合 Stage 4 学会的 `ncu` 逐级逼近 `cuBLAS`
   - **FP16 半精度与 Tensor Core**：在 RTX 3060 Ti (`sm_86`) 上体验混合精度计算（FP16 输入、FP32 累加）带来的算力翻倍
   - **pybind11 / nanobind**：将 C++/CUDA 编译成 `.so` 扩展模块，实现 NumPy 零拷贝传入
   - **服务端 GPU 推理架构模式**：Dynamic Batching（动态攒批）+ 独立 GPU Worker 线程，解决多请求并发下的 Context 争抢
 - **代码任务**（`stages/stage5_cublas_and_python/`）：
-  1. **V6 (cuBLAS + FP16)**：接入 `cuBLAS` 与 FP16 计算，对比手写 V3 GEMM 性能。
-  2. 用 **pybind11** 封装 `mini_faiss` Python 包，写一个简版 **FastAPI** 向量检索服务 + Python 压测脚本，对比纯 NumPy / PyTorch / 自研 CUDA 引擎的 QPS 与 P99 延迟。
+  1. **V6 (cuBLAS + FP16)**：接入 `cuBLAS` 与 FP16 计算，拿到 RTX 3060 Ti 算力天花板。
+  2. **V3.5 (手写 GEMM 冲刺 cuBLAS 专项)**：基于 V3 依次叠加 **寄存器分块 → `float4` 向量化搬砖 → Double Buffering 双缓冲**，配合 `ncu` 观察每一步的 Compute Throughput 跃升（目标逼近 `cuBLAS` FP32 算力的 70%~85%+）。
+  3. 用 **pybind11** 封装 `mini_faiss` Python 包，写一个简版 **FastAPI** 向量检索服务 + Python 压测脚本，对比纯 NumPy / PyTorch / 自研 CUDA 引擎的 QPS 与 P99 延迟。
 - **验收标准**：`import mini_faiss` 在 Python 中可直接调用 GPU 检索，完成端到端 QPS/P99 压测报告。
 
 ---

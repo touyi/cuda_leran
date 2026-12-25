@@ -26,6 +26,8 @@ V4 (On-GPU Top-K: 片上两阶段并行归约 Top-K)
  ↓  引入异步并发流水线 + Nsight 剖析
 V5 (Multi-Stream Pipeline: Pinned Memory + 多 Stream 重叠 H2D/Compute/D2H)
  ↓  引入官方库、半精度 Tensor Core 与 Python 服务化
+V3.5 (进阶 GEMM 专项: 寄存器分块 + float4 向量化搬砖 + Double Buffering 追赶 cuBLAS)
+ ↓  引入官方库、半精度 Tensor Core 与 Python 服务化
 V6 (cuBLAS + FP16 Tensor Core + pybind11 + FastAPI 检索服务)
 ```
 
